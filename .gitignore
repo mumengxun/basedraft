@@ -33,3 +33,7 @@ page-*.yml
 *.tmp
 *.log
 .gh-login.*
+.gh-refresh.*
+
+# Local release artifacts
+dist/
