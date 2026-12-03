@@ -1156,7 +1156,8 @@ def already_running() -> int | None:
     try:
         with open(path, encoding="utf-8") as f:
             port = int(f.read().strip())
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=1.2) as r:
+        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(
+                f"http://127.0.0.1:{port}/api/health", timeout=1.2) as r:
             payload = json.loads(r.read().decode("utf-8"))
         if payload.get("ok") and (payload.get("data") or {}).get("app") == db.APP_NAME:
             return port

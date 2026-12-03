@@ -35,10 +35,12 @@ def cleanup_db():
 
 def wait_health(port: int, timeout=25):
     url = f"http://127.0.0.1:{port}/api/health"
+    # Hosted macOS runners may export HTTP_PROXY; never send loopback traffic through it.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     t0 = time.time()
     while time.time() - t0 < timeout:
         try:
-            with urllib.request.urlopen(url, timeout=2) as r:
+            with opener.open(url, timeout=2) as r:
                 if r.status == 200:
                     return True
         except Exception:
@@ -57,6 +59,7 @@ def run(name, cmd):
 def main():
     env = dict(os.environ)
     env["BASEDRAFT_DB"] = TEST_DB
+    env["PYTHONUNBUFFERED"] = "1"
     cleanup_db()
 
     ok_all = True

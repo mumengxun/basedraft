@@ -15,6 +15,7 @@ import urllib.request
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8770
 BASE = f"http://127.0.0.1:{PORT}"
+OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 FAILS: list[str] = []
 PASS = 0
 
@@ -27,7 +28,7 @@ def call(method: str, path: str, body: dict | None = None, raw: bytes | None = N
     if data is not None:
         req.add_header("Content-Type", ctype)
     try:
-        with urllib.request.urlopen(req, timeout=20) as r:
+        with OPENER.open(req, timeout=20) as r:
             content = r.read()
             status = r.status
             ct = r.headers.get("Content-Type", "")
