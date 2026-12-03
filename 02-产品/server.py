@@ -11,6 +11,7 @@ import mimetypes
 import os
 import re
 import socket
+import socketserver
 import sys
 import threading
 import time
@@ -1138,6 +1139,22 @@ class Handler(BaseHTTPRequestHandler):
         self._dispatch("DELETE")
 
 
+class LocalHTTPServer(ThreadingHTTPServer):
+    """Bind without HTTPServer.server_bind's reverse-DNS lookup.
+
+    socket.getfqdn("127.0.0.1") can block for tens of seconds on some
+    networks (notably macOS runners).  The UI only needs a loopback name.
+    """
+
+    daemon_threads = True
+
+    def server_bind(self) -> None:
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name = host
+        self.server_port = port
+
+
 def find_port(preferred: int) -> int:
     for p in range(preferred, preferred + 30):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
@@ -1192,7 +1209,7 @@ def main() -> None:
     db.init_db()
     port = find_port(args.port)
 
-    httpd = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    httpd = LocalHTTPServer(("127.0.0.1", port), Handler)
     httpd.port = port  # type: ignore[attr-defined]
 
     os.makedirs(db.DATA_DIR, exist_ok=True)
