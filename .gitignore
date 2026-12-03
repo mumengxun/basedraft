@@ -1,0 +1,35 @@
+# Runtime data — never commit a user's knowledge base
+02-产品/data/*.db
+02-产品/data/*.db-wal
+02-产品/data/*.db-shm
+02-产品/data/test.db*
+02-产品/data/port.txt
+02-产品/data/server.pid
+02-产品/server.log
+02-产品/server.err
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Browser automation artifacts
+.playwright-mcp/
+page-*.yml
+*.tmp
+*.log
+.gh-login.*

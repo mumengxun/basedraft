@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/helloOmer/basedraft/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.
+  - name: Usage manual
+    url: https://github.com/helloOmer/basedraft/blob/main/00-开始使用/使用手册.md
+    about: Installation, modules and MCP setup.
