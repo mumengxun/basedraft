@@ -15,17 +15,17 @@ Thanks for taking the time to contribute. BaseDraft is a local-first tool, and t
 Requirements: Python 3.10+. There is nothing to install.
 
 ```bash
-git clone https://github.com/helloOmer/basedraft.git
+git clone https://github.com/mumengxun/basedraft.git
 cd basedraft
 python start.py --no-browser
 ```
 
-The app runs at `http://127.0.0.1:8770/`. Data is created at `02-产品/data/base.db` on first run.
+The app runs at `http://127.0.0.1:8770/`. Data is created at `app/data/base.db` on first run.
 
 ## Tests
 
 ```bash
-cd 02-产品
+cd app
 python run_all.py
 ```
 
@@ -41,9 +41,9 @@ This runs the engine self-test, a real HTTP server on an isolated port, the API 
 
 ## Adding a review rule
 
-1. Add the rule to `02-产品/engine/rules_builtin.py` with a stable `id`, category, severity, message and suggestion.
+1. Add the rule to `app/engine/rules_builtin.py` with a stable `id`, category, severity, message and suggestion.
 2. Prefer deterministic checks: regex, keyword lists, structural checks.
-3. Add a test case in `02-产品/apitest.py` or `selftest.py`.
+3. Add a test case in `app/apitest.py` or `selftest.py`.
 4. Run `python run_all.py` and check for false positives on the clean sample.
 
 Rules that need semantic judgement do not belong in the engine. They belong in the generated review prompt.

@@ -4,7 +4,7 @@
 
 ## How was it tested?
 
-- [ ] `cd 02-产品 && python run_all.py` passes
+- [ ] `cd app && python run_all.py` passes
 - [ ] Manually checked the affected screen
 - [ ] Added or updated tests for a new rule
 - [ ] Updated `CHANGELOG.md` for a user-visible change

@@ -1,12 +1,12 @@
 # Runtime data — never commit a user's knowledge base
-02-产品/data/*.db
-02-产品/data/*.db-wal
-02-产品/data/*.db-shm
-02-产品/data/test.db*
-02-产品/data/port.txt
-02-产品/data/server.pid
-02-产品/server.log
-02-产品/server.err
+app/data/*.db
+app/data/*.db-wal
+app/data/*.db-shm
+app/data/test.db*
+app/data/port.txt
+app/data/server.pid
+app/server.log
+app/server.err
 
 # Python
 __pycache__/

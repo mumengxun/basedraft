@@ -48,6 +48,6 @@ You can expect an acknowledgement within 7 days. Please give us a reasonable win
 ## Good practices for users
 
 - Keep the app on loopback.
-- Back up `02-产品/data/base.db` regularly; backups contain everything.
+- Back up `app/data/base.db` regularly; backups contain everything.
 - Review `data/` before sharing a screen or a machine.
 - Treat exported handoff packs as sensitive documents.

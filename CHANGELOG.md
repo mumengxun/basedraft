@@ -6,6 +6,17 @@ All notable changes to BaseDraft are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The repository now documents itself in English. A root README, a rewritten usage manual and the issue templates are in English throughout.
+- Directory layout renamed: `02-产品` is now `app`, `00-开始使用` is now `getting-started`, and the Windows launchers are `start-windows.bat` and `stop-windows.bat`.
+- The console banner and the command-line help are in English.
+
+### Removed
+
+- `README.zh-CN.md`; the project keeps one documentation language.
+- The internal Chinese planning papers (market research, product brief, technical plan, delivery report) are no longer published in the repository.
+
 ## [0.1.0] - 2026-12-03
 
 First public release.

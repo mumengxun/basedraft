@@ -4,7 +4,7 @@ cd /d "%~dp0.."
 title Stop BaseDraft
 
 set "APPDIR="
-for /d %%D in ("02-*") do set "APPDIR=%%D"
+set "APPDIR=app"
 if defined APPDIR cd /d "%APPDIR%"
 
 if not exist "data\server.pid" (

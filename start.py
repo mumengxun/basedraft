@@ -6,7 +6,7 @@ Usage:
     python start.py [--no-browser] [--port 8770]
 
 The launcher only checks the Python version and project layout, then hands
-control to 02-产品/server.py. It has no third-party dependencies.
+control to app/server.py. It has no third-party dependencies.
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-APP_DIR = os.path.join(ROOT, "02-产品")
+APP_DIR = os.path.join(ROOT, "app")
 
 
 def main() -> int:
@@ -25,7 +25,7 @@ def main() -> int:
         return 1
     server = os.path.join(APP_DIR, "server.py")
     if not os.path.isfile(server):
-        print("Project layout is incomplete: 02-产品/server.py was not found.")
+        print("Project layout is incomplete: app/server.py was not found.")
         print("Please run this file from the repository root.")
         return 1
     os.chdir(APP_DIR)

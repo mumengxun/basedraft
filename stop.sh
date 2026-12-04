@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # Stop a BaseDraft instance started on macOS / Linux.
-cd "$(dirname "$0")/02-产品" || exit 1
+cd "$(dirname "$0")/app" || exit 1
 if [ ! -f data/server.pid ]; then
   echo "BaseDraft is not running."
   exit 0

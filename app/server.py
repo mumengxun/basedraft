@@ -1184,10 +1184,10 @@ def already_running() -> int | None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="底稿 BaseDraft 本地服务")
+    ap = argparse.ArgumentParser(description="BaseDraft local server")
     ap.add_argument("--port", type=int, default=8770)
     ap.add_argument("--no-browser", action="store_true")
-    ap.add_argument("--reset", action="store_true", help="清空并重建数据库（危险）")
+    ap.add_argument("--reset", action="store_true", help="wipe and rebuild the database (destructive)")
     args = ap.parse_args()
 
     if args.reset:
@@ -1201,7 +1201,7 @@ def main() -> None:
         live = already_running()
         if live:
             url = f"http://127.0.0.1:{live}/"
-            print(f"  底稿已经在运行：{url}")
+            print(f"  BaseDraft is already running: {url}")
             if not args.no_browser:
                 webbrowser.open(url)
             return
@@ -1221,19 +1221,19 @@ def main() -> None:
     url = f"http://127.0.0.1:{port}/"
     print("")
     print("  ┌──────────────────────────────────────────┐")
-    print("  │  底稿 BaseDraft                          │")
-    print("  │  AI 办公的上下文与交付治理台              │")
+    print("  │  BaseDraft                               │")
+    print("  │  Context and delivery governance for AI  │")
     print("  └──────────────────────────────────────────┘")
-    print(f"   服务地址：{url}")
-    print(f"   数据文件：{db.DB_PATH}")
-    print("   关闭窗口或按 Ctrl+C 即可退出")
+    print(f"   Address: {url}")
+    print(f"   Database: {db.DB_PATH}")
+    print("   Close this window or press Ctrl+C to quit")
     print("")
     if not args.no_browser:
         threading.Timer(0.9, lambda: webbrowser.open(url)).start()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\n  已停止。")
+        print("\n  Stopped.")
     finally:
         httpd.server_close()
         pid_path = os.path.join(db.DATA_DIR, "server.pid")
